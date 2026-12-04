@@ -1030,7 +1030,7 @@
 		{
 			"id": "ren0024",
 			"type": "boolean",
-			"prompt": "In Huawei Cloud Stack, VBS can only back up EVS disks. It cannot back up an entire ECS.",
+			"prompt": "In Huawei Cloud Stack, Volume Backup Service (VBS) can only back up Elastic Volume Service (EVS) disks. It cannot back up an entire Elastic Cloud Service (ECS).",
 			"options": [
 				{"key": "A", "label": "True", "value": true},
 				{"key": "B", "label": "False", "value": false}
@@ -1193,7 +1193,7 @@
 		{
 			"id": "ren0036",
 			"type": "boolean",
-			"prompt": "Huawei Cloud Stack VPC peering can provide reliable high-speed connections between local IDCs and VPCs.",
+			"prompt": "Huawei Cloud Stack VPC Peering can provide reliable high-speed connections between local IDCs and Virtual Private Clouds (VPCs).",
 			"options": [
 				{"key": "A", "label": "True", "value": true},
 				{"key": "B", "label": "False", "value": false}
@@ -1794,6 +1794,256 @@
 			"answer": {"a": "2", "b": "1", "c": "3", "d": "4"},
 			"explanation": "The AS group holds instances of one application scenario. The AS policy defines when to scale (alarm, schedule or periodic). The AS configuration is the template for new instances (flavor, image, disks, key pair). The AS action adds or removes instances until the group reaches the expected count.",
 			"tags": [ "ai-generated" ]
+		},
+		{
+			"id": "bcr0001",
+			"type": "boolean",
+			"prompt": "In OpenStack, PKI tokens support local validation. There is no need to request validation from Keystone each time.",
+			"options": [
+				{"key": "A", "label": "True", "value": true},
+				{"key": "B", "label": "False", "value": false}
+			],
+			"answer": true,
+			"explanation": "PKI (Public Key Infrastructure) tokens in OpenStack support offline validation. The token contains a digital signature that can be verified using the public key and certificate distributed by Keystone. Therefore, a service can validate the token locally without making an HTTP request to Keystone every time it is used. This reduces the number of validation requests sent to the Identity service and improves performance.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0002",
+			"type": "boolean",
+			"prompt": "In OpenStack, if an image is of the \"bare\" container format, it has no metadata encapsulated. The \"bare\" container format is the most basic format.",
+			"options": [
+				{"key": "A", "label": "True", "value": true},
+				{"key": "B", "label": "False", "value": false}
+			],
+			"answer": true,
+			"explanation": "In OpenStack Glance, the bare container format indicates that an image has no container or metadata envelope. It is the simplest container format because the image consists only of its underlying disk data, without an additional packaging structure. Therefore, the statement is correct.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0003",
+			"type": "boolean",
+			"prompt": "In OpenStack, the task_state state of a VM is saved in a database and does not change with operations.",
+			"options": [
+				{"key": "A", "label": "True", "value": true},
+				{"key": "B", "label": "False", "value": false}
+			],
+			"answer": false,
+			"explanation": "In OpenStack Nova, task_state represents the operation currently being performed on an instance, such as spawning, migrating or deleting it. Although this information is stored in the database, its value changes as the instance progresses through different operations. Therefore, the statement is incorrect because task_state is not a permanent or unchanging value.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0004",
+			"type": "boolean",
+			"prompt": "In OpenStack, Swift's final consistency model ensures that data is always consistent.",
+			"options": [
+				{"key": "A", "label": "True", "value": true},
+				{"key": "B", "label": "False", "value": false}
+			],
+			"answer": false,
+			"explanation": "OpenStack Swift uses an eventual consistency model for certain distributed storage operations. This means that updates may not become immediately visible across all storage nodes or object listings, particularly during failures or periods of high load. The system uses background processes, such as updaters and replicators, to propagate changes and restore consistency. Therefore, eventual consistency does not guarantee that data is always immediately consistent, making the statement incorrect.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0005",
+			"type": "boolean",
+			"prompt": "In OpenStack, both TAP and TUN devices can handle Layer 2 Ethernet frames, but TUN devices can also handle Layer 3 IP packets.",
+			"options": [
+				{"key": "A", "label": "True", "value": true},
+				{"key": "B", "label": "False", "value": false}
+			],
+			"answer": false,
+			"explanation": "Linux TAP and TUN devices operate at different network layers. TAP devices handle Ethernet frames at Layer 2, whereas TUN devices handle IP packets at Layer 3. They do not both handle Layer 2 Ethernet frames. Therefore, the statement is incorrect because it describes the capabilities of TUN devices inaccurately.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0006",
+			"type": "boolean",
+			"prompt": "In OpenStack, security groups are implemented using Linux iptables and allow all inbound traffic by default.",
+			"options": [
+				{"key": "A", "label": "True", "value": true},
+				{"key": "B", "label": "False", "value": false}
+			],
+			"answer": false,
+			"explanation": "OpenStack Neutron security groups provide virtual firewall rules that control inbound and outbound traffic to instance network ports. Although iptables has traditionally been used as an underlying packet-filtering mechanism, the default security group does not allow all inbound traffic. Instead, it denies inbound traffic by default and allows outbound traffic, unless the rules are explicitly modified. Therefore, the statement is incorrect.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0007",
+			"type": "boolean",
+			"prompt": "You can only delete physical networks on Service OM and create them on FusionSphere OpenStack web client.",
+			"options": [
+				{"key": "A", "label": "True", "value": true},
+				{"key": "B", "label": "False", "value": false}
+			],
+			"answer": false,
+			"explanation": "In Huawei Cloud Stack, Service OM allows administrators to view physical networks but does not provide the functionality to create or delete them. Physical networks must be created through the FusionSphere OpenStack Web Client, under Configuration > Network. Therefore, the statement is incorrect because physical networks cannot be deleted through Service OM.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0008",
+			"type": "boolean",
+			"prompt": "Compared with Infrastructure as a Service (IaaS), the Platform as a Service (PaaS) model mostly provides an application deployment environment. Users do not need to manage the underlying infrastructure.",
+			"options": [
+				{"key": "A", "label": "True", "value": true},
+				{"key": "B", "label": "False", "value": false}
+			],
+			"answer": true,
+			"explanation": "Compared with Infrastructure as a Service (IaaS), Platform as a Service (PaaS) provides a higher level of abstraction by offering an environment for application development, deployment and management. The cloud provider manages the underlying infrastructure, including servers, storage, networking and the operating system, allowing users to focus on their applications without worrying about the infrastructure. Therefore, the statement is correct.",
+			"tags": ["ai-generated", "possible-typo"]
+		},
+		{
+			"id": "bcr0009",
+			"type": "boolean",
+			"prompt": "In Huawei Cloud Stack, the ECS storage troubleshooting tool only needs to analyze EVS disk performance data. It does not need to consider VM topology.",
+			"options": [
+				{"key": "A", "label": "True", "value": true},
+				{"key": "B", "label": "False", "value": false}
+			],
+			"answer": false,
+			"explanation": "Huawei Cloud Stack ECS storage troubleshooting requires more than analysing EVS disk performance data. Although metrics such as IOPS, throughput and latency are important for identifying storage performance issues, VM topology must also be considered to understand the relationships between virtual machines, disks and the underlying storage infrastructure. This broader analysis helps identify potential bottlenecks and determine the actual cause of storage-related problems. Therefore, the statement is incorrect.",
+			"tags": ["ai-generated", "possible-typo"]
+		},
+		{
+			"id": "bcr0010",
+			"type": "single",
+			"prompt": "Which of the following issue cannot be analyzed by a Huawei Cloud Stack call chain?",
+			"options": [
+				"A. A failure when creating a virtual network",
+				"B. A failure when attaching an Elastic Volume Service (EVS) disk to an Elastic Cloud Server (ECS)",
+				"C. Slow I/O read and write of an EVS disk to an Elastic Cloud Service (ECS)",
+				"D. A failure when creating an EVS disk"
+			],
+			"answer": ["C"],
+			"explanation": "Huawei Cloud Stack call chain is designed to trace service requests across platform components and identify failures during cloud resource provisioning and operations. Therefore, it can help investigate failures when creating virtual networks (A), attaching EVS disks to ECS instances (B), or creating EVS disks (D), as these operations involve service API calls that can be traced to identify faulty components. However, slow EVS disk I/O performance (C) is primarily a storage performance issue that requires analysis of monitoring data, such as throughput, IOPS, and latency, rather than request tracing. Huawei's ECS Storage Troubleshooting procedure specifically recommends analyzing EVS disk performance monitoring data for performance-related issues, while using call chain analysis to investigate other types of failures. Therefore, option C is correct.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0011",
+			"type": "multiple",
+			"prompt": "Which of the following disk formats are supported by Glance in OpenStack?",
+			"options": [
+				"A. iso",
+				"B. vmdk",
+				"C. docker",
+				"D. qcow2"
+			],
+			"answer": ["A", "B", "D"],
+			"explanation": "OpenStack Glance supports several disk image formats, including ISO, VMDK, and QCOW2. ISO is commonly used for optical disc images, VMDK is a virtual disk format commonly associated with VMware, and QCOW2 is a QEMU format that supports features such as dynamic allocation and copy-on-write. Therefore, options A, B, and D are correct. Option C is incorrect because Docker is a container format, not a disk format. Glance distinguishes between disk_format, which describes the underlying image data, and container_format, which describes how the image is packaged.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0012",
+			"type": "multiple",
+			"prompt": "Which of the following are accurate descriptions of Huawei Cloud Stack CloudNetDebug functions?",
+			"options": [
+				"A. It simulates service traffic transmission paths.",
+				"B. It automatically captures and analyzes the packets of a single VM network interface card (NIC).",
+				"C. It checks whether the connection between nodes is normal.",
+				"D. It checks for network disconnections and packet loss."
+			],
+			"answer": ["A", "C", "D"],
+			"explanation": "Huawei Cloud Stack CloudNetDebug provides network troubleshooting capabilities by simulating service traffic paths, checking connectivity between network nodes, and identifying network disconnections and packet loss. Therefore, options A, C, and D correctly describe its functions. Option B is incorrect because automatic packet capture and analysis for an individual VM network interface card (NIC) is a packet-level troubleshooting operation, rather than one of the listed CloudNetDebug functions. CloudNetDebug focuses primarily on network path simulation and connectivity diagnosis.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0013",
+			"type": "multiple",
+			"prompt": "Which of the following statements are false about the division of responsibilities between Service OM and the FusionSphere OpenStack web client in Huawei Cloud Stack?",
+			"options": [
+				"A. Administrators can create virtual networks on Service OM and create private line access points on the FusionSphere OpenStack web client.",
+				"B. Administrators can add storage backend on the FusionSphere OpenStack web client and manage disk types on Service OM.",
+				"C. Administrators can manage routine O&M on Service OM and perform cluster-level configuration on the FusionSphere OpenStack web client.",
+				"D. Administrators can create physical networks on Service OM and check their status on the FusionSphere OpenStack web client."
+			],
+			"answer": ["A", "D"],
+			"explanation": "The responsibilities of Service OM and the FusionSphere OpenStack Web Client differ according to the type of resource being managed. Service OM allows administrators to create and manage virtual networks, as well as create and manage data centre (DC) access points used for dedicated connectivity. Therefore, option A is incorrect because dedicated line access points are not created through the FusionSphere OpenStack Web Client. Option B is correct because new storage backends are added through the FusionSphere OpenStack Web Client, while disk types are managed through Service OM. Option C is also correct because Service OM is used for routine resource operation and maintenance, whereas certain cluster-level configurations must be performed through the FusionSphere OpenStack Web Client. Finally, option D is incorrect because Service OM only allows administrators to view physical networks; creating them must be performed through the FusionSphere OpenStack Web Client. Therefore, the correct answers are A and D.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0014",
+			"type": "multiple",
+			"prompt": "Which of the following images does Image Management Service (IMS) provide in Huawei Cloud Stack?",
+			"options": [
+				"A. Public images",
+				"B. Shared images",
+				"C. System images",
+				"D. Private images"
+			],
+			"answer": ["A", "B", "D"],
+			"explanation": "Huawei Cloud Stack Image Management Service (IMS) provides three main image types: public, private, and shared images. Public images are provided by the cloud platform and are available to users, private images are created and managed by individual users, and shared images are private images made accessible to other users. Therefore, options A, B, and D are correct. Option C is incorrect because system images are not a separate IMS image category; they refer to images used for specific purposes, such as providing an operating system for a cloud server.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0015",
+			"type": "multiple",
+			"prompt": "Which of the following statements are false about Elastic Volume Service (EVS) in Huawei Cloud Stack?",
+			"options": [
+				"A. EVS supports exabytes of storage and unlimited scalability.",
+				"B. EVS can be used together with ECS or BMS.",
+				"C. EVS is a service based on block storage. It is only used to store structured data.",
+				"D. EVS supports shared disks and allows multiple ECSs or BMSs to concurrently read and write the same EVS disk."
+			],
+			"answer": ["A", "C"],
+			"explanation": "Elastic Volume Service (EVS) provides block storage that can be attached to Elastic Cloud Servers (ECSs) and Bare Metal Servers (BMSs), making option B correct. It also supports shared disks, allowing multiple servers to perform concurrent read and write operations on the same disk, provided that an appropriate distributed file system or cluster management system is configured, making option D correct. Option C is incorrect because block storage is not exclusively limited to structured data; it can store different types of data depending on how the operating system and applications use the block device. Option A is considered incorrect in this question because the claim of exabyte-level capacity and unlimited scalability should not be interpreted as an unrestricted capability of an individual EVS deployment. Actual storage capacity and scalability depend on the platform architecture, service limits, and deployment configuration.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0016",
+			"type": "multiple",
+			"prompt": "Which of the following statements are true about management service templates in Huawei Cloud Stack?",
+			"options": [
+				"A. Templates created by operation administrators are unassigned by default. They are only visible and available in authorized VDCs.",
+				"B. Only VDC administrators or agent administrators can query API orchestration templates.",
+				"C. Preset templates can be modified.",
+				"D. You can be authorized to use API orchestration templates."
+			],
+			"answer": ["A", "D"],
+			"explanation": "In Huawei Cloud Stack, management service templates can be created by operation administrators and assigned to authorized VDCs for use. Templates that have not been assigned are not generally available to VDCs, making option A correct. API orchestration templates can also be authorized for specific users or VDCs, making option D correct. Option B is incorrect because access to API orchestration templates is not restricted exclusively to VDC administrators or agent administrators; permissions and authorization determine which users can query and use them. Option C is incorrect because preset templates are predefined by the platform and cannot be modified directly like user-created templates.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0017",
+			"type": "multiple",
+			"prompt": "Which of the following are the functions of the unified resource view in Huawei Cloud Stack?",
+			"options": [
+				"A. Resource aggregation across regions and services, with no need to frequently switch between consoles",
+				"B. Real-time synchronization of resource statuses and full-lifecycle resource management",
+				"C. Resource display by role (for example, global resource view for administrators and personal resource view for individuals)",
+				"D. Automated resource configuration optimization for improved resource utilization"
+			],
+			"answer": ["A", "B", "C"],
+			"explanation": "The unified resource view in Huawei Cloud Stack provides centralized visibility into resources across different regions and services, reducing the need to switch between multiple management consoles. It also synchronizes resource status information and supports resource management throughout their lifecycle. In addition, resource information can be presented according to user roles and permissions, providing administrators with a global resource view and individual users with a personal resource view. Therefore, options A, B, and C are correct. Option D is incorrect because the unified resource view focuses on resource visibility, aggregation, and management rather than automatically optimizing resource configurations to improve utilization.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0018",
+			"type": "text",
+			"prompt": "In Huawei Cloud Stack, the management of BMSs depends on the () component, which manages physical servers throughout their lifecycle. (Fill in the blank.)",
+			"options": [],
+			"answer": ["Ironic"],
+			"explanation": "Ironic is the OpenStack component responsible for Bare Metal Provisioning. It manages the entire lifecycle of physical servers, including hardware discovery, provisioning, deployment, and decommissioning, enabling BMS resources to be managed similarly to virtual machines.",
+			"tags": ["ai-generated"]
+		},
+		{
+			"id": "bcr0019",
+			"type": "matching",
+			"prompt": "Match the following Object Storage Service (OBS) advantages with their descriptions in Huawei Cloud Stack.",
+			"left": [
+				{"id": "a", "text": "Multi-level protection and permissions management"},
+				{"id": "b", "text": "Easy usage and management"},
+				{"id": "c", "text": "100 billion objects, 10 million concurrent connections"},
+				{"id": "d", "text": "Cost-effective and reliable redundant storage"}
+			],
+			"right": [
+				{"id": "1", "text": "OBS implements data redundancy using EC. If a node or disk is faulty, the system can read replicas to ensure uninterrupted responses to external storage requests."},
+				{"id": "2", "text": "OBS supports standard REST APIs to quickly migrate services to the cloud. There is no need to plan storage capacity beforehand or worry about capacity expansion or reduction because storage resources are linearly scalable."},
+				{"id": "3", "text": " OBS enables concurrent, stable access to objects with ultra-high bandwidth and low latency, leveraging intelligent scheduling and response, transmission acceleration, and big data vertical optimization."},
+				{"id": "4", "text": "OBS supports versioning, server-side encryption, URL validation, VPC-based network isolation, log auditing, and fine-grained permission control."}
+			],
+			"answer": {"a": "4", "b": "2", "c": "3", "d": "1"},
+			"explanation": "OBS provides multiple advantages in Huawei Cloud Stack. It offers multi-level security through encryption, versioning, network isolation, and fine-grained access control. Its REST APIs and linear scalability simplify service migration and storage management. It also supports massive object storage capacity and high concurrency through intelligent scheduling and transmission acceleration. Finally, Erasure Coding (EC) provides reliable data redundancy and fault tolerance, ensuring service availability even when storage nodes or disks fail.",
+			"tags": ["ai-generated"]
+
 		}
 	]
 }
