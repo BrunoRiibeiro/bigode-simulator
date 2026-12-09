@@ -918,7 +918,7 @@
 				"C. Backup speed: Cloud server backup is fast; cloud disk backup is slow. ",
 				"D. Backup/restore object: Cloud server backup backs up all disks on cloud servers; cloud disk backup allows for backup of one or more specific disks on cloud servers."
 			],
-			"answer": ["B", "D"],
+			"answer": ["A", "B", "D"],
 			"explanation": "",
 			"tags": []
 		},
