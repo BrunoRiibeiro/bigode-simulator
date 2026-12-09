@@ -1969,10 +1969,7 @@
 				"C. OLAP.",
 				"D. Mixed load applications such as interconnection with BMS and DCC (Dedicated Computing Cluster)."
 			],
-			"answer": [
-				"B",
-				"D"
-			],
+			"answer": ["B", "C", "D"],
 			"explanation": "",
 			"tags": []
 		},
