@@ -11,6 +11,22 @@ jq -r '.questions[] | @base64' "$FILE" | while read -r row; do
 	ID="$(question '.id')"
 	TYPE="$(question '.type // ""')"
 	PROMPT="$(question '.prompt // ""')"
+	OPTIONS="$(question '
+		if .type == "matching" then
+			"Left:\n" + ([.left[] | "  \(.id): \(.text)"] | join("\n")) +
+			"\n\nRight:\n" + ([.right[] | "  \(.id): \(.text)"] | join("\n"))
+		elif (.options | type) == "array" then
+			.options | to_entries | map(
+				if (.value | type) == "object" then
+					"  \(.value.key // .key): \(.value.label // .value.text // .value.value)"
+				else
+					"  \(.value)"
+				end
+			) | join("\n")
+		else
+			""
+		end
+	')"
 	ANSWER="$(question '
 		if (.answer | type) == "array" then
 			.answer | map(tostring) | join(", ")
@@ -20,6 +36,7 @@ jq -r '.questions[] | @base64' "$FILE" | while read -r row; do
 			(.answer // "" | tostring)
 		end
 	')"
+	EXPLANATION="$(question '.explanation // ""')"
 
 	REF="$DUMP/$ID"
 	TITLE="[Question] $REF"
@@ -34,7 +51,13 @@ jq -r '.questions[] | @base64' "$FILE" | while read -r row; do
 **Prompt:**
 $PROMPT
 
+**Options:**
+$OPTIONS
+
 **Current answer:** $ANSWER
+
+**Explanation:**
+$EXPLANATION
 EOF
 )"
 
