@@ -610,9 +610,9 @@
 				"C. System disks",
 				"D. Images"
 			],
-			"answer": ["A", "B"],
-			"explanation": "",
-			"tags": []
+			"answer": ["A", "B", "D"],
+			"explanation": "According to Huawei Cloud's ECS billing rules, when a common Pay-per-Use ECS is stopped, its computing resources, including vCPUs and memory, are no longer billed. Therefore, options A and B are correct. System disks (C), however, remain billed because storage resources are retained and continue to occupy storage capacity even when the ECS is stopped. The image associated with a common ECS instance is also retained without billing while the instance is stopped. Therefore, option D is also correct.\n\nImportant exception: This image billing rule applies to common ECS instances. For special instances, such as Bare Metal instances, ECSs with local disks, or ECSs with FPGA cards, image billing may continue even after the instance is stopped.\n\nTherefore, the correct answers are A, B, and D.\n\nSource: https://support.huaweicloud.com/intl/en-us/price-ecs/ecs_billing_11103.html",
+			"tags": ["doc-verified"]
 		},
 		{
 			"id": "q0045",

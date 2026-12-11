@@ -16,12 +16,22 @@ window.QuestionContentView = (function () {
 
 	function buildExplanationBadges(item) {
 		const tags = Array.isArray(item.tags) ? item.tags : [];
-		if (!tags.includes("ai-generated")) { return ""; }
-		return (
-			'<span class="result-item__badge result-item__badge--ai">' +
-			'<span aria-hidden="true">✦</span> AI Generated' +
-			'</span>'
-		);
+		const badges = [];
+
+		if (tags.includes("ai-generated"))
+			badges.push(
+				'<span class="result-item__badge result-item__badge--ai">' +
+				'<span aria-hidden="true">✦</span> AI Generated' +
+				'</span>'
+			);
+		if (tags.includes("doc-verified"))
+			badges.push(
+				'<span class="result-item__badge result-item__badge--verified">' +
+				'<span aria-hidden="true">✓</span> Doc Verified' +
+				'</span>'
+			);
+
+		return badges.join("");
 	}
 
 	function formatTextAnswers(answer) {

@@ -717,6 +717,17 @@ body {
 	border-color: var(--color-purple-200);
 }
 
+.result-item__badge--verified {
+	background: var(--color-green-50);
+	color: var(--color-green-700);
+	border-color: var(--color-green-600);
+}
+
+[data-theme="dark"] .result-item__badge--verified {
+	color: var(--color-green-300);
+	border-color: var(--color-green-300);
+}
+
 .result-item__explanation-content {
 	line-height: 1.5;
 }
