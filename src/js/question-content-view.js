@@ -1,4 +1,16 @@
 window.QuestionContentView = (function () {
+	function formatExplanation(text) {
+		const escapedText = AppUtils.escapeHtml(String(text));
+		const linkedText = escapedText.replace(/https?:\/\/[^\s<]+/g,
+			function (url) {
+				return ('<a href="' + url + '" target="_blank" ' +
+					'rel="noopener noreferrer">' + url + '</a>');
+			}
+		);
+
+		return linkedText.replace(/\n/g, "<br>");
+	}
+
 	function buildExplanation(item) {
 		if (!item.explanation) { return ""; }
 		return (
@@ -8,7 +20,7 @@ window.QuestionContentView = (function () {
 			buildExplanationBadges(item) +
 			'</div>' +
 			'<div class="result-item__explanation-content">' +
-			AppUtils.nl2br(item.explanation) +
+			formatExplanation(item.explanation) +
 			'</div>' +
 			'</div>'
 		);
