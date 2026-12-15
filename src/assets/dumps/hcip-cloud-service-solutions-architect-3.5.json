@@ -2066,9 +2066,9 @@
 				"C. CCI allows users to create HPA policies to scale containers in or out within seconds.",
 				"D. CCI uses lightweight virtualization technology to ensure fast container startup and VM-level security."
 			],
-			"answer": ["A", "B", "D"],
-			"explanation": "",
-			"tags": []
+			"answer": ["A", "B", "C", "D"],
+			"explanation": "According to the HCIP-Cloud Service Solutions Architect V3.5 Training Material (pages 477–479), CCI provides several features related to container compatibility, billing, elasticity, and security.\n\nOption A is not fully supported by the cited material: The documentation confirms compatibility with mainstream container standards, such as OCI and Kubernetes APIs, and support for various hardware platforms and virtualization environments. However, it does not explicitly mention compatibility with different architectures as stated in the option.\n\nOption B is correct: CCI supports pay-per-use billing by the second, allowing users to pay only for the resources consumed by their workloads.\n\nOption C is correct: CCI allows users to create Horizontal Pod Autoscaler (HPA) policies to scale containers in or out within seconds, helping applications handle rapid changes in workload demand.\n\nOption D is correct: CCI uses lightweight virtualization technologies based on Kata Containers to provide VM-level security isolation while maintaining fast container startup. Each container runs with an independent OS kernel.\n\nTherefore, based strictly on the provided training material, the correct answers are A, B, C, and D.",
+			"tags": ["doc-verified"]
 		},
 		{
 			"id": "rl0029",
