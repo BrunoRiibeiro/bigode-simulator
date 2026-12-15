@@ -2162,9 +2162,9 @@
 				{ "key": "A", "label": "True", "value": true },
 				{ "key": "B", "label": "False", "value": false }
 			],
-			"answer": false,
-			"explanation": "",
-			"tags": []
+			"answer": true,
+			"explanation": "According to the HCIP-Cloud Service Solutions Architect V3.5 Training Material (page 378, slide 46), Database Security Service (DBSS) provides database audit, database encryption, access control, and database O&M functions. It records database user access in real time, generates fine-grained audit reports, and issues real-time alarms for risky operations and attack behaviors. Therefore, the statement accurately describes the capabilities of DBSS, and the correct answer is True.",
+			"tags": ["doc-verified"]
 		},
 		{
 			"id": "rl0037",
