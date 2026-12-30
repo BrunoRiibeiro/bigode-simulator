@@ -21,9 +21,7 @@
         if (toggleButton) {
             const isDark = normalizedTheme === "dark";
 
-            toggleButton.textContent = isDark
-                ? "☀ Light mode"
-                : "☾ Dark mode";
+            toggleButton.textContent = "◐";
 
             toggleButton.setAttribute("aria-label",
                 isDark ? "Switch to light mode" : "Switch to dark mode");

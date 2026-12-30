@@ -114,26 +114,25 @@ body {
     margin-left: auto;
     padding: 9px 14px;
 
-    background: var(--color-grey-0);
+    background: transparent;
     color: var(--color-grey-800);
 
-    border: 1px solid var(--color-grey-200);
+    border: none;
     border-radius: var(--radius-md);
 
     font: inherit;
-    font-size: 14px;
+    font-size: 20px;
     font-weight: 600;
 
     cursor: pointer;
 
     transition:
         background-color 0.2s ease,
-        border-color 0.2s ease,
         color 0.2s ease;
 }
 
 .theme-toggle:hover {
-    background: var(--color-grey-50);
+    background: var(--color-grey-200);
 }
 
 .theme-toggle:focus-visible {
